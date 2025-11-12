@@ -10,7 +10,7 @@ interface GetProductResponse {
   title: string
   description: string
   thumbnail: string
-  price: string
+  price: number
   images: { id: string; url: string }[]
   options: {
     id: string
@@ -33,6 +33,6 @@ export async function getProduct({
   return {
     ...product,
     price:
-      response.data.product.variants[0].calculated_price?.calculated_price || 0,
+      response.data.product.variants?.[0].calculated_price?.calculated_amount
   }
 }

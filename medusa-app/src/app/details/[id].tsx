@@ -60,10 +60,10 @@ export default function Details() {
       <View className="gap-3 p-6">
         <Text className="font-semibold text-2xl">{data?.title}</Text>
         <Text className="text-xl">
-          {new Intl.NumberFormat('pt-BRL', {
-            currency: 'BRL',
-            style: 'currency',
-          }).format(Number(data?.price ?? 0))}
+          {new Intl.NumberFormat('pt-br', {
+          style: 'currency',
+          currency: 'BRL',
+        }).format(data?.price || 0)}
         </Text>
         <Text>Opções disponíveis:</Text>
         <FlatList
